@@ -9,6 +9,7 @@ from llama_cpp import Llama
 # Initialize the Llama model
 llm = Llama(
     model_path="Dolphin3.0-Llama3.1-8B_Q5_K_M.gguf",
+    n_gpu_layers=-1,  # Add this line to offload all the layers that our GPU can handle to run on our GPU
     n_ctx=2048,
     n_threads=6,
     verbose=True,
@@ -99,7 +100,7 @@ def send_message():
 
     # This calls the Llama model to get a response
     response_generator = llm(
-        build_prompt(), max_tokens=1024, stop=["User:"], echo=False, stream=True
+        build_prompt(), max_tokens=1024, stop=["User:"], echo=True, stream=True
     )
 
     # This array holds the replies from the model
@@ -165,7 +166,7 @@ def create_user_bubble_message(parent, message, is_user, timestamp):
 
     # Calculate text dimensions using tkinter Font
     text_font = font.Font(family="Courier", size=11)
-    max_width = 35  # characters per line
+    max_width = 50  # characters per line
 
     lines = []  # List to hold the lines of text
     words = message.split()  # Split text into lines based on max width
